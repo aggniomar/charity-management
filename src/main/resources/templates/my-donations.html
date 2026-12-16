@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>My Donations</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="mb-4 text-center">
+        My Donation History
+    </h1>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+
+                <thead>
+
+                <tr>
+                    <th>Campaign</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="donation : ${donations}">
+
+                    <td th:text="${donation.campaign.title}">
+                        Campaign
+                    </td>
+
+                    <td>
+                        <span th:text="${donation.amount}"></span>
+                        MAD
+                    </td>
+
+                    <td th:text="${#temporals.format(donation.donationDate, 'dd/MM/yyyy HH:mm')}">
+                        Date
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
